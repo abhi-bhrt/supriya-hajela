@@ -1,7 +1,14 @@
 import type { NextConfig } from "next";
+import { TREATMENT_SLUGS } from "./lib/seo";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return TREATMENT_SLUGS.map((slug) => ({
+      source: `/treatments/${slug}`,
+      destination: `/info/${slug}`,
+      permanent: true,
+    }));
+  },
   experimental: {
     agentFeedback: true,
   },

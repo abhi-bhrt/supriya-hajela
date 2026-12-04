@@ -9,6 +9,8 @@ A responsive clinic website and admin portal for Dr. Supriya Hajela and Hajela H
 - Responsive landing page with clinic information and links to treatment details.
 - Services, doctor profile, achievements, testimonials, contact, and appointment pages.
 - Treatment information pages under `/info/[slug]`. These include information sourced from Wikipedia's REST API, cached for one day.
+- Page-specific canonical URLs, titles, descriptions, Open Graph/Twitter cards, crawler directives, and a generated XML sitemap use `https://www.supriyahajela.in` as the primary host.
+- Permanent redirects map known `/treatments/:slug` links to their current `/info/:slug` pages.
 - Shared responsive navigation and footer; the admin portal uses its own layout and does not render the public navbar.
 - Search metadata, Open Graph/Twitter metadata, and MedicalClinic JSON-LD are configured in the root layout.
 - Appointment requests are submitted to the API. After success, the latest confirmation is saved in the current browser's local storage and can be reopened or printed from a popup using the browser's print dialog. The app does not generate a PDF.
@@ -51,6 +53,8 @@ app/
 │   ├── page.tsx                 # Admin route metadata and page entry
 │   └── admin-dashboard.tsx      # Admin sign-in, navigation, lists, and forms
 ├── appointment/page.tsx         # Public appointment form and printable confirmation
+├── sitemap.ts                   # XML sitemap of canonical public pages
+├── robots.ts                    # Crawler rules and sitemap location
 ├── contact/page.tsx             # Clinic contact information
 ├── info/[slug]/page.tsx         # Dynamic treatment information pages
 ├── services/page.tsx            # Treatment and service overview
@@ -73,7 +77,8 @@ lib/
 ├── api.ts                       # API validation, responses, and auth wrappers
 ├── cloudinary.ts                # Cloudinary upload and deletion helpers
 ├── db.ts                        # Cached Mongoose connection
-└── image-upload-form.ts         # Multipart image upload parsing
+├── image-upload-form.ts         # Multipart image upload parsing
+└── seo.ts                       # Canonical host, page metadata, and treatment slugs
 models/                          # Mongoose schemas
 ├── admin.model.ts
 ├── appointment.model.ts
@@ -105,7 +110,9 @@ Public page content is primarily defined in its route components. Appointment, g
 | `/info/high-risk-pregnancy` | High-risk pregnancy information |
 | `/admin` | Admin sign-in and dashboard |
 
-The public navbar links to the main site pages, the admin sign-in, and the contact section on the homepage. The dedicated `/contact` route is also available.
+The public navbar links to the main site pages, the admin sign-in, and the contact section on the homepage. The dedicated `/contact` route is also available. The sitemap retains all six paths present in the existing production sitemap and adds the current contact and treatment information pages. The admin portal is excluded from indexing.
+
+The established production site currently resolves to `https://www.supriyahajela.in`; the apex domain redirects to the `www` host. Keep this host and the existing public paths when deploying so canonical links and the sitemap agree with the ranked domain.
 
 ## API
 
@@ -165,7 +172,6 @@ Set the following values in `.env.local`:
 | `CLOUDINARY_CLOUD_NAME` | Yes for uploads | Cloudinary cloud name |
 | `CLOUDINARY_API_KEY` | Yes for uploads | Cloudinary API key |
 | `CLOUDINARY_API_SECRET` | Yes for uploads | Cloudinary API secret |
-| `NEXT_PUBLIC_SITE_URL` | No | Canonical site URL; defaults to `https://drsupriyahajela.com` |
 
 Generate a session secret with:
 
@@ -195,6 +201,9 @@ npm start
 ## Deployment notes
 
 - Configure the environment variables in the deployment platform; do not rely on a committed `.env.local`.
+- Keep `www.supriyahajela.in` as the canonical production host and preserve the apex-to-`www` redirect configured for the current domain.
+- After deployment, verify `https://www.supriyahajela.in/robots.txt` and `https://www.supriyahajela.in/sitemap.xml`, then submit the sitemap in Google Search Console and Bing Webmaster Tools. Verify domain ownership there and monitor indexing and coverage reports.
+- Review Search Console's indexed URLs and backlinks from the old site. Add explicit permanent redirects for any former URL paths not covered by the known treatment redirects; the lost source code means unknown legacy paths cannot be inferred safely.
 - Use a Node.js server runtime for database and Cloudinary operations.
 - MongoDB connections are reused across warm invocations through a cached Mongoose connection.
 - Ensure the configured MongoDB account can read/write the application collections and that Cloudinary credentials can upload and delete assets.

@@ -1,6 +1,8 @@
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { createPageMetadata, TREATMENT_SLUGS } from "@/lib/seo";
 import {
   ArrowLeft,
   BookOpen,
@@ -25,7 +27,10 @@ interface TreatmentConfig {
   hospitalHighlights: string[];
 }
 
-const TREATMENT_CONFIGS: Record<string, TreatmentConfig> = {
+const TREATMENT_CONFIGS: Record<
+  (typeof TREATMENT_SLUGS)[number],
+  TreatmentConfig
+> = {
   "ivf-treatment": {
     slug: "ivf-treatment",
     pageTitle: "Best IVF Treatment in Bhopal",
@@ -143,6 +148,12 @@ const TREATMENT_CONFIGS: Record<string, TreatmentConfig> = {
   },
 };
 
+function isTreatmentSlug(
+  slug: string,
+): slug is (typeof TREATMENT_SLUGS)[number] {
+  return TREATMENT_SLUGS.some((treatmentSlug) => treatmentSlug === slug);
+}
+
 interface WikiArticleData {
   title: string;
   description?: string;
@@ -241,7 +252,29 @@ async function fetchWikipediaArticle(
 }
 
 export async function generateStaticParams() {
-  return Object.keys(TREATMENT_CONFIGS).map((slug) => ({ slug }));
+  return TREATMENT_SLUGS.map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const config = isTreatmentSlug(slug) ? TREATMENT_CONFIGS[slug] : undefined;
+
+  if (!config) {
+    return {
+      title: "Treatment information not found",
+      robots: { index: false, follow: true },
+    };
+  }
+
+  return createPageMetadata({
+    title: config.pageTitle,
+    description: config.subtitle,
+    path: `/info/${config.slug}`,
+  });
 }
 
 export default async function TreatmentDetailPage({
@@ -250,7 +283,7 @@ export default async function TreatmentDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const config = TREATMENT_CONFIGS[slug];
+  const config = isTreatmentSlug(slug) ? TREATMENT_CONFIGS[slug] : undefined;
 
   if (!config) {
     notFound();

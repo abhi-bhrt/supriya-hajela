@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,57 +13,42 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://drsupriyahajela.com";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Dr. Supriya Hajela | Best IVF & Fertility Specialist in Bhopal",
-    template: "%s | Dr. Supriya Hajela — Hajela Hospital Bhopal",
+    default: "Dr. Supriya Hajela | IVF & Fertility Care in Bhopal",
+    template: "%s | Hajela Hospital Bhopal",
   },
   description:
-    "Dr. Supriya Hajela (MBBS, MS, FICOG) — Award-winning IVF, ICSI, IUI, PCOS, and fertility specialist with 14+ years of experience at NABH accredited Hajela Hospital in Bhopal.",
-  keywords: [
-    "Dr. Supriya Hajela",
-    "Best IVF Specialist in Bhopal",
-    "NABH Accredited IVF Centre Bhopal",
-    "Hajela Hospital Bhopal",
-    "IVF Treatment Bhopal",
-    "ICSI IUI Treatment Bhopal",
-    "PCOS Treatment Bhopal",
-    "Fertility Preservation Bhopal",
-    "High Risk Pregnancy Care Bhopal",
-  ],
+    "Explore IVF, ICSI, IUI, PCOS, and fertility care at Hajela Hospital in Bhopal. Learn about Dr. Supriya Hajela and request an appointment.",
   applicationName: "Dr. Supriya Hajela Fertility Care",
-  authors: [{ name: "Dr. Supriya Hajela", url: siteUrl }],
+  authors: [{ name: "Dr. Supriya Hajela", url: SITE_URL }],
   creator: "Dr. Supriya Hajela",
   publisher: "Hajela Hospital, Bhopal",
   alternates: {
-    canonical: "/",
+    canonical: SITE_URL,
   },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: siteUrl,
-    siteName: "Dr. Supriya Hajela — Hajela Hospital Bhopal",
-    title: "Dr. Supriya Hajela | Best IVF & Fertility Specialist in Bhopal",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: "Dr. Supriya Hajela | IVF & Fertility Care in Bhopal",
     description:
-      "17,000+ IVF cycles, 85% IVF success rate, and 14+ years of experience at NABH accredited Hajela Hospital, Bhopal.",
+      "Explore fertility services and learn about Dr. Supriya Hajela at Hajela Hospital in Bhopal.",
     images: [
       {
-        url: "/logo.avif",
-        width: 512,
-        height: 512,
-        alt: "Dr. Supriya Hajela — Hajela Hospital Bhopal",
+        url: "/dr-prof.png",
+        alt: "Dr. Supriya Hajela, fertility specialist in Bhopal",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dr. Supriya Hajela | Best IVF & Fertility Specialist in Bhopal",
+    title: "Dr. Supriya Hajela | IVF & Fertility Care in Bhopal",
     description:
-      "Trusted IVF & fertility care with 14+ years of experience at NABH accredited Hajela Hospital, Bhopal.",
-    images: ["/logo.avif"],
+      "Explore fertility services and learn about Dr. Supriya Hajela at Hajela Hospital in Bhopal.",
+    images: ["/dr-prof.png"],
   },
   icons: {
     icon: "/logo.avif",
@@ -90,22 +76,44 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const medicalClinicJsonLd = {
     "@context": "https://schema.org",
-    "@type": "MedicalClinic",
-    name: "Dr. Supriya Hajela — Hajela Hospital IVF & Fertility Centre",
-    url: siteUrl,
-    logo: `${siteUrl}/logo.avif`,
-    image: `${siteUrl}/logo.avif`,
-    telephone: "+91-7777802361",
-    email: "hajelahospital@gmail.com",
-    medicalSpecialty: ["Reproductive", "Obstetric", "Gynecologic"],
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Geetanjali Complex, Kotra Sultanabad",
-      addressLocality: "Bhopal",
-      addressRegion: "Madhya Pradesh",
-      postalCode: "462001",
-      addressCountry: "IN",
-    },
+    "@graph": [
+      {
+        "@type": "MedicalClinic",
+        "@id": `${SITE_URL}/#clinic`,
+        name: "Hajela Hospital — IVF & Fertility Centre",
+        url: SITE_URL,
+        logo: `${SITE_URL}/logo.avif`,
+        image: `${SITE_URL}/logo.avif`,
+        telephone: "+91-7777802361",
+        email: "hajelahospital@gmail.com",
+        medicalSpecialty: ["Reproductive", "Obstetric", "Gynecologic"],
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Geetanjali Complex, Kotra Sultanabad",
+          addressLocality: "Bhopal",
+          addressRegion: "Madhya Pradesh",
+          postalCode: "462001",
+          addressCountry: "IN",
+        },
+      },
+      {
+        "@type": "Physician",
+        "@id": `${SITE_URL}/#physician`,
+        name: "Dr. Supriya Hajela",
+        url: `${SITE_URL}/about`,
+        image: `${SITE_URL}/dr-prof.png`,
+        medicalSpecialty: ["Reproductive Medicine", "Obstetrics and Gynecology"],
+        worksFor: { "@id": `${SITE_URL}/#clinic` },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: SITE_NAME,
+        url: SITE_URL,
+        inLanguage: "en-IN",
+        publisher: { "@id": `${SITE_URL}/#clinic` },
+      },
+    ],
   };
 
   return (

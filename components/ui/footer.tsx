@@ -163,25 +163,28 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    href="/#treatments"
-                    className="hover:text-white transition"
-                  >
+                  <Link href="/services" className="hover:text-white transition">
                     Services
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#about" className="hover:text-white transition">
+                  <Link href="/about" className="hover:text-white transition">
                     About
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#gallery" className="hover:text-white transition">
+                  <Link
+                    href="/achievements"
+                    className="hover:text-white transition"
+                  >
                     Achievements
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#gallery" className="hover:text-white transition">
+                  <Link
+                    href="/testimonials"
+                    className="hover:text-white transition"
+                  >
                     Testimonials
                   </Link>
                 </li>
@@ -202,7 +205,7 @@ export default function Footer() {
               <ul className="space-y-3 text-xs sm:text-sm text-slate-400">
                 <li>
                   <Link
-                    href="/treatments/ivf-treatment"
+                    href="/info/ivf-treatment"
                     className="hover:text-white transition"
                   >
                     IVF Treatment
@@ -210,7 +213,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/treatments/ai-semen-analysis"
+                    href="/info/ai-semen-analysis"
                     className="hover:text-white transition"
                   >
                     Fertility Assessment
@@ -218,7 +221,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/treatments/icsi-iui"
+                    href="/info/icsi-iui"
                     className="hover:text-white transition"
                   >
                     IUI Services
@@ -226,7 +229,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/treatments/fertility-preservation"
+                    href="/info/fertility-preservation"
                     className="hover:text-white transition"
                   >
                     Embryo Freezing
@@ -234,7 +237,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/treatments/pcos-treatment"
+                    href="/info/pcos-treatment"
                     className="hover:text-white transition"
                   >
                     PCOS Treatment
@@ -242,7 +245,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/treatments/icsi-iui"
+                    href="/info/icsi-iui"
                     className="hover:text-white transition"
                   >
                     Male Infertility
@@ -298,11 +301,8 @@ export default function Footer() {
           <div className="py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 border-b border-slate-800/80">
             <p>© 2025 Dr. Supriya Hajela | all rights reserved</p>
             <div className="flex items-center gap-6">
-              <Link href="/privacy-policy" className="hover:text-white transition">
-                Privacy Policy
-              </Link>
-              <Link href="/terms" className="hover:text-white transition">
-                Terms of Service
+              <Link href="/contact" className="hover:text-white transition">
+                Contact
               </Link>
               <Link href="/sitemap.xml" className="hover:text-white transition">
                 Sitemap
