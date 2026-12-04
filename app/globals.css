@@ -1,8 +1,20 @@
 @import "tailwindcss";
 
+::-webkit-scrollbar {
+  width: 2px;
+  height: 2px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgb(0, 10, 97);
+  border-radius: 50px;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --site-nav-height: 4.5rem;
 }
 
 @theme inline {
@@ -23,4 +35,74 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+button{
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --site-nav-height: 7.5rem;
+  }
+}
+
+.site-page-main {
+  padding-top: var(--site-nav-height);
+  padding-bottom: 3rem;
+}
+
+.public-route-shell {
+  padding-top: var(--site-nav-height);
+}
+
+.home-main {
+  padding-top: calc(var(--site-nav-height) + 2.5rem);
+}
+
+@media (min-width: 640px) {
+  .site-page-main {
+    padding-bottom: 4rem;
+  }
+
+  .home-main {
+    padding-top: calc(var(--site-nav-height) + 3.5rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-main {
+    padding-top: calc(var(--site-nav-height) + 4rem);
+  }
+}
+
+@media print {
+  .has-booking-print {
+    overflow: visible !important;
+  }
+
+  .has-booking-print * {
+    visibility: hidden !important;
+  }
+
+  .has-booking-print .appointment-print-receipt,
+  .has-booking-print .appointment-print-receipt * {
+    visibility: visible !important;
+  }
+
+  .has-booking-print .appointment-print-receipt {
+    position: fixed !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: white !important;
+  }
+
+  .has-booking-print .appointment-print-actions {
+    display: none !important;
+  }
 }
