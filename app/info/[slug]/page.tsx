@@ -308,7 +308,7 @@ export default async function TreatmentDetailPage({
       <Navbar />
 
       {/* Top Hero Band */}
-      <section className="w-full bg-gradient-to-br from-[#f3f6ff] via-[#faf5ff] to-[#fdf2f8] border-b border-slate-100">
+      <section className="w-full bg-gradient-to-br from-[#f3f6ff] via-[#faf5ff] to-[#fdf2f8] border-b border-slate-100 pt-22">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-14">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fce7f3] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#be185d]">
